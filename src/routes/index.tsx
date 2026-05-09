@@ -1,30 +1,32 @@
-import ToggleTheme from "@/components/ToggleTheme";
-import { useTranslation } from "react-i18next";
-import LangToggle from "@/components/LangToggle";
-import Footer from "@/components/template/Footer";
-import InitialIcons from "@/components/template/InitialIcons";
-import { createFileRoute } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 
 function HomePage() {
-  const { t } = useTranslation();
-
+  const navigate = useNavigate();
   return (
-    <div className="flex h-full flex-col">
-      <div className="flex flex-1 flex-col items-center justify-center gap-2">
-        <InitialIcons />
-        <span>
-          <h1 className="font-mono text-4xl font-bold">{t("appName")}</h1>
-          <p
-            className="text-muted-foreground text-end text-sm uppercase"
-            data-testid="pageTitle"
-          >
-            {t("titleHomePage")}
-          </p>
-        </span>
-        <LangToggle />
-        <ToggleTheme />
+    <div className="mx-auto flex h-full w-full max-w-2xl flex-col items-center justify-center gap-[clamp(1rem,4vh,2.5rem)] overflow-hidden p-[clamp(1rem,4vw,2.5rem)]">
+      <img
+        src="/anomaly_detector_logo.png"
+        alt="AnomalyLens logo"
+        className="aspect-square w-auto max-h-[min(55vh,500px)] max-w-full shrink object-contain"
+      />
+
+      <div className="flex shrink-0 flex-col items-center gap-1 text-center">
+        <h1 className="text-[clamp(2rem,7vw,3.5rem)] font-bold leading-tight tracking-tight">
+          AnomalyLens
+        </h1>
+        <p className="text-muted-foreground text-[clamp(0.875rem,2.2vw,1.125rem)]">
+          Prohibited Items Detector
+        </p>
       </div>
-      <Footer />
+
+      <Button
+        size="lg"
+        className="w-full max-w-sm shrink-0"
+        onClick={() => navigate({ to: "/second" })}
+      >
+        Get Started
+      </Button>
     </div>
   );
 }
